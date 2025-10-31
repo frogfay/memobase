@@ -96,6 +96,10 @@ class BlobData(BaseModel):
             return DocBlob(
                 **self.blob_data, fields=self.fields, created_at=self.created_at
             )
+        elif self.blob_type == BlobType.code:
+            return CodeBlob(
+                **self.blob_data, fields=self.fields, created_at=self.created_at
+            )
         elif self.blob_type == BlobType.image:
             raise NotImplementedError("ImageBlob not implemented yet.")
         elif self.blob_type == BlobType.transcript:
