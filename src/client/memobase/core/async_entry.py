@@ -323,7 +323,7 @@ class AsyncUser:
     ) -> list[UserEventData]:
         params = f"?query={query}&topk={topk}&similarity_threshold={similarity_threshold}&time_range_in_days={time_range_in_days}"
         r = unpack_response(
-            self.project_client.client.get(
+            await self.project_client.client.get(
                 f"/users/event_gist/search/{self.user_id}{params}"
             )
         )
@@ -355,7 +355,7 @@ class AsyncUser:
             params += f"&max_subtopic_size={max_subtopic_size}"
         if topic_limits:
             params += f"&topic_limits_json={json.dumps(topic_limits)}"
-        if profile_event_ratio:
+        if profile_event_ratio is not None:
             params += f"&profile_event_ratio={profile_event_ratio}"
         if require_event_summary is not None:
             params += (
@@ -369,7 +369,7 @@ class AsyncUser:
                     raise ValueError(f"Invalid chat message: {e}")
             chats_query = f"&chats_str={json.dumps(chats)}"
             params += chats_query
-        if event_similarity_threshold:
+        if event_similarity_threshold is not None:
             params += f"&event_similarity_threshold={event_similarity_threshold}"
         if customize_context_prompt:
             params += (
